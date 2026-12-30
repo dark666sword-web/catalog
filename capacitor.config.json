@@ -1,6 +1,6 @@
 {
-  "appId": "com.catalog.products",
-  "appName": "كتالوج المنتجات",
+  "appId": "com.smartech.catalog",
+  "appName": "الكتالوج",
   "webDir": "www",
   "android": { "allowMixedContent": false },
   "server": { "androidScheme": "https" }

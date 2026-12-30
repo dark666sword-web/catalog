@@ -472,6 +472,40 @@ dialog{border-radius:12px!important;background:var(--card)!important;-webkit-bac
 #grid.lst .card .cb{flex:1;min-width:0}
 #grid.lst .cac{max-width:240px}
 #azView{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px;height:34px;width:38px;font-size:18px;cursor:pointer;box-shadow:none;padding:0}
+/* ===== القائمة العلوية: تصميم مطفي الحواف + إخفاء عند النزول ===== */
+#sbar{top:calc(env(safe-area-inset-top,0px) + 8px);width:auto;margin:0 0 14px;padding:12px;border-radius:24px;
+ border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(60,30,140,.20);
+ transition:transform .32s ease,opacity .25s ease,visibility 0s}
+#sbar.hide{transform:translateY(calc(-100% - 24px - env(safe-area-inset-top,0px)));opacity:0;visibility:hidden;pointer-events:none;
+ transition:transform .32s ease,opacity .25s ease,visibility 0s .32s}
+#sbar .aztop{gap:8px;margin-bottom:10px}
+#sbar .azlogo{flex:1;min-width:0;gap:10px;font-size:16px;white-space:nowrap;overflow:hidden}
+#sbar .azlogo img{width:36px;height:36px;border-radius:11px;background:#fff;padding:2px}
+#sbar #azView,#sbar .azcart{flex:none;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;
+ border-radius:14px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.16);color:#fff}
+#sbar .azcart svg{width:22px;height:22px}
+#sbar .azcart b{position:absolute;top:-6px;inset-inline-end:-6px;box-shadow:0 2px 6px rgba(30,10,80,.3)}
+#sbar .srch{height:46px;border-radius:15px}
+#bScan{height:46px!important}
+#sbar .flt select{height:38px;border-radius:12px;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.14)!important}
+/* السلة في القائمة العلوية فقط */
+/* احترام إخفاء الأزرار حسب الصلاحية */
+.pop .mgrid>.ib[style*="display: none"],header .ib[style*="display: none"],header .dk[style*="display: none"],.pop .mgrid>.ib[style*="display:none"],header .ib[style*="display:none"],header .dk[style*="display:none"]{display:none!important}
+header #bCart{display:none!important}
+/* ===== الصور العلوية: عرض ثلاثي الأبعاد بحجم الصورة ===== */
+#hero .htrack{align-items:center;gap:0;padding:18px 9% 30px;border-radius:0}
+#hero .htrack:has(>.hs:only-child){padding-inline:0}
+#hero .hs{flex:0 0 100%;min-width:0;scroll-snap-align:center;background:none!important;border:0;box-shadow:none;overflow:visible;border-radius:0;align-items:center;will-change:transform}
+#hero .hs .him{width:fit-content;max-width:100%;margin:0 auto;aspect-ratio:auto;background:none;overflow:visible}
+#hero .hs .him::before{display:none}
+#hero .hs .him img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:56vh;border-radius:18px;filter:none;
+ box-shadow:0 22px 30px -12px rgba(30,15,80,.45),0 6px 12px rgba(30,15,80,.18)}
+#hero .hs .hst{background:none;align-items:center;text-align:center;padding:12px 8px 0}
+#hero .hs .hst em{align-self:center}
+@media(prefers-reduced-motion:no-preference){
+ #hero .hs.cur .him{animation:hfloat 6s ease-in-out infinite}
+}
+@keyframes hfloat{0%,100%{transform:perspective(900px) rotateY(-4deg) rotateX(1.5deg) translateY(0)}50%{transform:perspective(900px) rotateY(4deg) rotateX(-1.5deg) translateY(-6px)}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
@@ -523,7 +557,7 @@ dialog{border-radius:12px!important;background:var(--card)!important;-webkit-bac
 <main>
   <div id="hero"></div>
   <div id="offers"></div>
-  <div id="sbar"><div class="aztop"><div class="azlogo"><img src="icon-192.png" alt="">كتالوج المنتجات</div><button id="azView" title="طريقة العرض">☰</button><button class="azcart" id="azCart" onclick="document.getElementById('bCart').click()" aria-label="السلة"><span>🛒</span><b id="azN"></b></button></div><div class="srch"><span>🔍</span><input type="search" id="q" placeholder="ابحث بالاسم أو الباركود أو اللون..."><button id="bScan" title="مسح باركود بالكاميرا">📷</button></div>
+  <div id="sbar"><div class="aztop"><div class="azlogo"><img src="icon-192.png" alt="">كتالوج المنتجات</div><button id="azView" title="طريقة العرض">☰</button><button class="azcart" id="azCart" onclick="document.getElementById('bCart').click()" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="azN"></b></button></div><div class="srch"><span>🔍</span><input type="search" id="q" placeholder="ابحث بالاسم أو الباركود أو اللون..."><button id="bScan" title="مسح باركود بالكاميرا">📷</button></div>
   <div class="flt">
     <select id="brand" aria-label="الشركة"></select>
     <select id="cat" aria-label="التصنيف"></select>
@@ -596,7 +630,8 @@ dialog{border-radius:12px!important;background:var(--card)!important;-webkit-bac
     <button id="eWeb" type="button">🌐 من الإنترنت</button>
   </div>
   <label>الاسم</label><input id="eName">
-  <label>السعر ($) — اتركه فارغاً إن كان نافداً</label><input id="ePrice" inputmode="decimal">
+  <label>سعر الجملة ($) — اتركه فارغاً إن كان نافداً</label><input id="ePrice" inputmode="decimal">
+  <div id="eRW"><label>سعر المفرق ($)</label><input id="eRetail" inputmode="decimal"></div>
   <div id="eDW">
     <label>🏷️ خصم على هذا المنتج (اختياري)</label>
     <div class="dgrid">
@@ -762,6 +797,7 @@ dialog{border-radius:12px!important;background:var(--card)!important;-webkit-bac
     <button class="p" id="uInact">🔔 تنبيه الغائبين (<span id="uInN">0</span>)</button>
   </div>
   <label style="display:flex;gap:8px;align-items:center;margin:2px 0 8px"><input type="checkbox" id="uUnk" style="width:auto"> تضمين من لم يُسجَّل له دخول بعد</label>
+  <button id="bSplit" type="button">🔒 فصل أسعار الجملة في السحابة</button><div class="mt" id="splitSt"></div>
   <div id="uList"></div>
   <div class="row" style="margin-top:12px"><button id="uClose">إغلاق</button></div>
 </dialog>
@@ -825,7 +861,8 @@ dialog{border-radius:12px!important;background:var(--card)!important;-webkit-bac
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="oAdd" checked style="width:auto"> إضافة منتجات Odoo غير الموجودة في الكتالوج</label>
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="oStock" style="width:auto"> إضافة المنتجات المتوفرة فقط (الكمية أكبر من 0)</label>
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="oPrice" checked style="width:auto"> تحديث الأسعار من Odoo (حسب القائمة المختارة)</label>
-  <label>قائمة الأسعار المعروضة للمشاهد</label><select id="oPl"><option value="">⏳ ...</option></select>
+  <label>قائمة أسعار الجملة</label><select id="oPl"><option value="">⏳ ...</option></select>
+  <label>قائمة أسعار المفرق</label><select id="oRPl"><option value="">⏳ ...</option></select>
   <div class="row" style="margin-top:6px"><button class="p" id="oPlSave" disabled>حفظ القائمة للمشاهدين</button></div>
   <div id="oPlSt" class="mt" style="min-height:18px"></div>
   <label>جودة صور الكتالوج المحفوظة على الجهاز</label>
@@ -1054,9 +1091,10 @@ function cardHtml(p,SHOWQ){
   const clr=p.color?`<span class="clr">${CLR[p.color]?`<i style="background:${CLR[p.color]}"></i>`:''}${esc(p.color)}</span>`:'';
   let price;
   if(so)price=sn?'<span class="pv so" style="color:#2563eb">سيصل قريباً</span>':'<span class="pv so">نفد من المخزون</span>';
-  else if(d)price=`<div class="pc"><span class="po">${money(d.old)}</span><span class="pv dc">${money(d.price)}</span></div><span class="wl">جملة</span>`;
-  else price=`<div class="pc"><span class="pv">${money(p.price)}</span></div><span class="wl">جملة</span>`;
+  else if(d)price=`<div class="pc"><span class="po">${money(d.old)}</span><span class="pv dc">${money(d.price)}</span></div><span class="wl">${plab()}</span>`;
+  else price=`<div class="pc"><span class="pv">${mp(PR(p))}</span></div><span class="wl">${plab()}</span>`;
   const sv=d?`<div class="sv">وفّر ${ltr(money(d.save))}${d.r.e?' · حتى '+ltr(esc(d.r.e)):''}</div>`:'';
+  const rx=(!RT()&&canEdit()&&p.retail>0)?`<div class="mt" style="font-size:12px">مفرق: ${ltr(money(p.retail))}</div>`:'';
   const tr=dTiers(p).slice(0,2).map(t=>`<div class="qt">🛒 عند شراء ${ltr(t.q+'+')} : ${ltr(money(t.price))} للقطعة</div>`).join('');
   const avail=p.qty!=null?p.qty>0:(p.av!=null?!!p.av:null);
   const q=(p.qty!=null&&SHOWQ)?`<div class="stk" style="color:${p.qty>0?'var(--ok)':'var(--bad)'}">${p.qty>0?'المتوفر: '+Number(p.qty):'غير موجود'}</div>`:((!SHOWQ&&avail!=null)?`<div class="stk" style="color:${avail?'var(--ok)':'var(--bad)'}">${avail?'متوفر':'غير موجود'}</div>`:'');
@@ -1064,7 +1102,7 @@ function cardHtml(p,SHOWQ){
   return `<div class="card${d?' hd':''}${so?' so':''}${sn?' sn':''}" data-id="${esc(p.id)}">
     <div class="im">${p.hot?'<span class="hotb">⭐ الأكثر طلباً</span>':''}${d?`<span class="dsc">−${d.pct}%<small>خصم</small></span>`:''}${img}${sn?`<span class="rib">🚚 سيصل قريباً${p.soon.eta?' · '+esc(p.soon.eta):''}</span>`:''}</div>
     <div class="cb"><span class="tag">${esc(p.brand)}</span><div class="nm">${esc(p.name)}</div><div class="cr"><span class="cp">${esc(catName(p.cat))}</span>${clr}</div>
-    <div class="pr">${price}</div>${sv}${tr}${q2}${(so||sn)?'':`<div class="cac">${cacHtml(p.id)}</div>`}</div></div>`;
+    <div class="pr">${price}</div>${rx}${sv}${tr}${q2}${(so||sn)?'':`<div class="cac">${cacHtml(p.id)}</div>`}</div></div>`;
 }
 let RLIM=120,RKEY='';
 /* الأسماء التي تبدأ بحرف أولاً، ثم التي تبدأ برقم أو رمز */
@@ -1366,7 +1404,7 @@ function openEd(id){
   if(!cur)return;
   tmpImg=cur.img||'';showImg();$('eFile').value='';
   $('eTitle').textContent=isNew?'إضافة منتج جديد':'تعديل المنتج';
-  $('eQty').textContent=(cur.qty!=null&&canEdit())?'📦 الكمية في Odoo: '+Number(cur.qty):((!canEdit()&&cur.av!=null)?(cur.av?'✅ متوفر':'❌ غير موجود'):'');$('eName').value=cur.name;$('ePrice').value=cur.price??'';$('eCat').value=cur.cat;
+  $('eQty').textContent=(cur.qty!=null&&canEdit())?'📦 الكمية في Odoo: '+Number(cur.qty):((!canEdit()&&cur.av!=null)?(cur.av?'✅ متوفر':'❌ غير موجود'):'');$('eName').value=cur.name;$('ePrice').value=(canEdit()?cur.price:PR(cur))??'';$('eRetail').value=cur.retail??'';$('eRW').style.display=canEdit()?'':'none';$('eCat').value=cur.cat;
   $('eBrand').value=cur.brand;$('eColor').value=cur.color;$('eBarIn').value=cur.barcode;$('eDesc').value=cur.desc||'';
   const pr0=isNew?null:DISC.find(r=>r.s==='p'&&dn(r.k)===dn(cur.barcode)&&!(r.q>1));
   const pq0=isNew?null:DISC.find(r=>r.s==='p'&&dn(r.k)===dn(cur.barcode)&&r.q>1);
@@ -1390,7 +1428,7 @@ function buyUi(){
   const b=$('eBuy'),p=cur;
   if(!p||isNew||p.id==null){b.style.display='none';return}
   const d=dOf(p),so=p.price==null,sn=!!p.soon;
-  const pr=so?`<div class="bp" style="color:var(--bad)">${sn?'سيصل قريباً':'نفد من المخزون'}</div>`:d?`<div class="bp dc">${money(d.price)}<s>${money(d.old)}</s></div>`:`<div class="bp">${money(p.price)}</div>`;
+  const pr=so?`<div class="bp" style="color:var(--bad)">${sn?'سيصل قريباً':'نفد من المخزون'}</div>`:d?`<div class="bp dc">${money(d.price)}<s>${money(d.old)}</s></div>`:`<div class="bp">${mp(PR(p))}</div>`;
   const q=CART[p.id]||0;
   const act=(so||sn)?'':(q?`<div class="cstp" style="height:42px"><button data-by="1">+</button><input type="number" inputmode="numeric" min="0" max="9999" value="${q}" data-byq><button data-by="-1">−</button></div>`:'<button class="cbtn" data-by="1">🛒 أضف للسلة</button>');
   b.innerHTML=pr+act+'<button class="shr" data-share>🔗 مشاركة المنتج</button>';b.style.display='';
@@ -1422,7 +1460,7 @@ async function shareCard(p){
   y+=14;x.direction='ltr';
   if(so){x.fillStyle='#e5384d';x.font='800 60px '+F;x.direction='rtl';x.textAlign='right';x.fillText(sn?'سيصل قريباً':'نفد من المخزون',W-M,y);y+=90}
   else{
-    x.textAlign='right';x.direction='ltr';x.fillStyle=d?'#e5384d':'#111';x.font='800 78px '+F;x.fillText(money(d?d.price:p.price),W-M,y);
+    x.textAlign='right';x.direction='ltr';x.fillStyle=d?'#e5384d':'#111';x.font='800 78px '+F;x.fillText(mp(d?d.price:PR(p)),W-M,y);
     if(d){const pw=x.measureText(money(d.price)).width;x.font='400 38px '+F;x.fillStyle='#6b7280';const t=money(d.old),tw=x.measureText(t).width,tx=W-M-pw-30-tw;x.fillText(t,tx+tw,y+30);x.fillRect(tx,y+52,tw,3);
       x.fillStyle='#e5384d';x.font='700 34px '+F;x.fillText('−'+d.pct+'%',M+120,y+26);x.textAlign='right'}
     y+=100;
@@ -1457,7 +1495,7 @@ function pbRender(){
   const avail=p.qty!=null?p.qty>0:(p.av!=null?!!p.av:null);
   const price=so?`<div class="pbno" style="font-size:22px;margin-top:6px">${sn?'🚚 سيصل قريباً'+(p.soon.eta?' · '+esc(p.soon.eta):''):'نفد من المخزون'}</div>`
     :(d?`<div class="pbp"><span class="pbdc">−${d.pct}%</span><span class="pbv dc">${ltr(money(d.price))}</span></div><div class="pbo">السعر السابق: <s>${ltr(money(d.old))}</s> · وفّرت ${ltr(money(d.save))}${d.r&&d.r.e?' · حتى '+ltr(esc(d.r.e)):''}</div>`
-      :`<div class="pbp"><span class="pbv">${ltr(money(p.price))}</span><span class="pbo">جملة</span></div>`);
+      :`<div class="pbp"><span class="pbv">${ltr(mp(PR(p)))}</span><span class="pbo">${plab()}</span></div>`);
   const tiers=so?'':dTiers(p).map(t=>`<div class="pbt">🛒 عند شراء ${ltr(t.q+'+')} : ${ltr(money(t.price))} للقطعة</div>`).join('');
   const stock=sn?'':(avail==null?'':avail?'<div class="pbok">✓ متوفر</div>':'<div class="pbno">غير موجود</div>');
   const qn=(p.qty!=null&&ed)?`<div class="pbo">📦 الكمية المتوفرة: ${Number(p.qty)}</div>`:'';
@@ -1528,6 +1566,8 @@ $('eSave').onclick=async()=>{
   if($('eSoon').checked)cur.soon={eta:$('eSoonE').value.trim()};else delete cur.soon;
   if($('eHot').checked)cur.hot=1;else delete cur.hot;
   const v=parseFloat($('ePrice').value.replace(',','.'));
+  const rv=parseFloat($('eRetail').value.replace(',','.')),nr=rv>0?Math.round(rv*100)/100:null;
+  if(nr!==(cur.retail??null)){cur.retail=nr;cur.rm=1}
   cur.name=name;cur.price=isNaN(v)?null:v;
   cur.cat=$('eCat').value.trim().toUpperCase()||'أخرى';
   cur.brand=$('eBrand').value.trim()||'غير محدد';
@@ -1600,13 +1640,22 @@ function setSync(t,ok){
   $('syI').textContent=ok?'☁️':'⚠️';$('sSt').textContent=t;
   const r=$('roleTag');r.style.display=ok&&(ROLE==='editor'||ROLE==='viewer')?'':'none';r.textContent=ROLE==='editor'?'معدّل':'مشاهد';
 }
-const canEdit=()=>!(CL&&fbAuth&&fbAuth.currentUser)||ROLE==='editor';
+let PT='r';
+/* RT: هل يرى هذا المستخدم سعر المفرق؟ */
+const RT=()=>(CL&&fbAuth&&fbAuth.currentUser)?(ROLE!=='editor'&&PT!=='w'):LS.get('ptLock')==='r';
+const PR=p=>RT()?(p.price!=null&&p.retail>0?p.retail:null):p.price;
+const mp=v=>v==null?'السعر عند الطلب':money(v);
+const plab=()=>RT()?'مفرق':'جملة';
+function setRetail(p,it){if(p.rm||!(it.listPrice>0))return false;const v=Math.round(it.listPrice*100)/100;if(p.retail===v)return false;p.retail=v;return true}
+const canEdit=()=>(CL&&fbAuth&&fbAuth.currentUser)?ROLE==='editor':LS.get('ptLock')!=='r';
 function applyRole(){
+  if(online())LS.set('ptLock',RT()?'r':'');
   const e=canEdit();
   $('bAdd').style.display=e?'':'none';
   $('bImp').style.display=e?'':'none';
   $('bInp').style.display=e?'':'none';
   $('bMgr').style.display=e?'':'none';
+  $('bBak').style.display=e?'':'none';
   $('bDisc').style.display=e?'':'none';
   $('bHero').style.display=e?'':'none';
   ordWatch();
@@ -1636,10 +1685,10 @@ async function ensureRole(){
   const u=fbAuth.currentUser, ref=CL.db.collection('users').doc(u.uid);
   try{
     roleErr='';const d=await ref.get();
-    if(d.exists){ROLE=asRole(d.data().role);REQ=!!d.data().req}
+    if(d.exists){ROLE=asRole(d.data().role);PT=d.data().pt==='wholesale'?'w':'r';LS.set('pt_'+u.uid,PT);REQ=!!d.data().req}
     else{const nd={email:u.email,role:'viewer',t0:Date.now()};if(NEWSHOP)nd.shop=NEWSHOP;await ref.set(nd);ROLE='viewer';try{await CL.db.collection('signups').doc(u.uid).set({uid:u.uid,email:u.email||'',shop:NEWSHOP||'',t:nd.t0})}catch(e){}}
     LS.set('role_'+u.uid,ROLE);
-  }catch(e){roleErr=e.message||String(e);ROLE=LS.get('role_'+u.uid)||'viewer'}
+  }catch(e){roleErr=e.message||String(e);ROLE=LS.get('role_'+u.uid)||'viewer';PT=LS.get('pt_'+u.uid)||'r'}
   try{const k='seen_'+u.uid;if(Date.now()-(+LS.get(k)||0)>24*36e5){ref.set({lastSeen:Date.now()},{merge:true}).then(()=>LS.set(k,String(Date.now()))).catch(()=>{})}}catch(e){}
   if(unsubRole)unsubRole();
   unsubRole=ref.onSnapshot(x=>{
@@ -1647,9 +1696,10 @@ async function ensureRole(){
     const nt=x.exists?x.data().notice:null;
     if(nt&&nt.t&&LS.get('nt_'+u.uid)!==String(nt.u)&&!$('dNotice').open){$('nnTxt').textContent=nt.t;$('dNotice').dataset.u=String(nt.u);$('dNotice').showModal()}
     const was=ROLE, nr=x.exists?asRole(x.data().role):'viewer';REQ=!!(x.exists&&x.data().req);
-    ROLE=nr;LS.set('role_'+u.uid,ROLE);applyRole();
+    PT=x.exists&&x.data().pt==='wholesale'?'w':'r';LS.set('pt_'+u.uid,PT);ROLE=nr;LS.set('role_'+u.uid,ROLE);applyRole();
     if(nr==='pending'){stopListen();showPending()}
     else if(was==='pending'){hideLogin();listen()}
+    else if(LS.get('ptData')&&LS.get('ptData')!==(RT()?'r':'w'))listen();
     setSync(roleMsg('متصل ✓'),true);
   },()=>{});
   applyRole();
@@ -1658,9 +1708,18 @@ const online=()=>CL&&fbAuth&&fbAuth.currentUser;
 /* منتجات Odoo تبقى على الجهاز فقط؛ المشترَك في السحابة هو التعديلات اليدوية والمنتجات المستوردة يدوياً */
 const odOnly=p=>!p.m&&(p.src==='odoo'||(p.src==null&&p.odooId!=null&&!p.img));
 const CK=new Set(), CLEANING=new Set();
-const pub=p=>{const d=Object.assign({},p);delete d.qty;delete d.cl;delete d.av;return d};
+const pub=p=>{const d=Object.assign({},p);delete d.qty;delete d.cl;delete d.av;
+  if(d.price!=null){d.price=d.retail>0?d.retail:0;d.wp=1}return d};
+/* أسعار الجملة في مستند منفصل لا يقرؤه زبائن المفرق */
+let WP={},unsubWp=null,LGEN=0;
+const wpRef=()=>CL.db.collection('wprices').doc('all');
+function addSplit(b,list){
+  const m={};
+  list.forEach(p=>{const k=docId(p.id);b.set(CL.col.doc(k),pub(p));if(p.price!=null){m[k]=p.price;WP[k]=p.price}});
+  if(Object.keys(m).length)b.set(wpRef(),{m},{merge:true});
+}
 const tomb=id=>({id:id,del:1,u:Date.now()}); /* شاهد حذف خفيف بدل حذف المستند، ليلتقطه الآخرون بالمزامنة التفاضلية */
-function cloudSet(p){if(odOnly(p))p.m=1;if(!online())return;p.u=Date.now();p.cl=1;CK.add(p.id);CL.col.doc(docId(p.id)).set(pub(p)).catch(e=>setSync('فشل الرفع: '+e.message,false))}
+function cloudSet(p){if(odOnly(p))p.m=1;if(!online())return;p.u=Date.now();p.cl=1;CK.add(p.id);const b=CL.db.batch();addSplit(b,[p]);b.commit().catch(e=>setSync('فشل الرفع: '+e.message,false))}
 function cloudDel(id){if(!online()||!CK.has(id))return;CK.delete(id);CL.col.doc(docId(id)).set(tomb(id)).catch(e=>setSync('فشل الحذف: '+e.message,false))}
 async function cloudDelMany(ids){
   if(!online())return;ids=ids.filter(id=>CK.has(id));if(!ids.length)return;
@@ -1674,7 +1733,7 @@ async function cloudSetMany(list){
   if(!online())return;list=list.filter(p=>!odOnly(p));if(!list.length)return;
   try{for(let i=0;i<list.length;i+=100){
     const b=CL.db.batch();
-    list.slice(i,i+100).forEach(p=>{p.u=Date.now();p.cl=1;CK.add(p.id);b.set(CL.col.doc(docId(p.id)),pub(p))});
+    const part=list.slice(i,i+100);part.forEach(p=>{p.u=Date.now();p.cl=1;CK.add(p.id)});addSplit(b,part);
     await b.commit();
   }}catch(e){setSync('فشل الرفع: '+e.message,false)}
 }
@@ -1711,12 +1770,12 @@ function dCalc(price,r){
   if(np>=price)return null;
   return {r,price:np,old:price,save:Math.round((price-np)*100)/100,pct:Math.max(1,Math.round((1-np/price)*100))};
 }
-const dOf=p=>(p.price==null||!DIDX.size)?null:dCalc(p.price,dRule(p));
-const eff=p=>{const d=dOf(p);return d?d.price:p.price};
+const dOf=p=>(PR(p)==null||!DIDX.size)?null:dCalc(PR(p),dRule(p));
+const eff=p=>{const d=dOf(p);return d?d.price:PR(p)};
 function dTiers(p){
-  if(p.price==null||!DQS.length)return [];
+  if(PR(p)==null||!DQS.length)return [];
   const base=eff(p),out=[];
-  DQS.forEach(q=>{const d=dCalc(p.price,dRuleQ(p,q));if(d&&d.price<base)out.push(Object.assign({q},d))});
+  DQS.forEach(q=>{const d=dCalc(PR(p),dRuleQ(p,q));if(d&&d.price<base)out.push(Object.assign({q},d))});
   return out;
 }
 function dScope(r){
@@ -1812,12 +1871,26 @@ function parseCfg(t){
   if(!o.apiKey||!o.projectId)throw new Error('الإعدادات ناقصة (apiKey / projectId)');
   return o;
 }
-function stopListen(){if(unsub){unsub();unsub=null}if(unsubHid){unsubHid();unsubHid=null}}
+function stopListen(){LGEN++;if(unsubWp){unsubWp();unsubWp=null}if(unsub){unsub();unsub=null}if(unsubHid){unsubHid();unsubHid=null}}
 /* مزامنة تفاضلية: كل جهاز يقرأ من السحابة ما تغيّر منذ آخر مزامنة فقط (بدل كامل المنتجات في كل فتح)،
    مع مزامنة كاملة للتصحيح مرة كل 7 أيام. هذا يخفّض قراءات Firestore وحجم النقل بشكل كبير */
 const FULL_EVERY=7*864e5;
-function listen(){
-  stopListen();listenHid();
+async function listen(){
+  stopListen();const gen=LGEN,mode=RT()?'r':'w',had=LS.get('ptData');
+  /* عند تغيّر نوع السعر تُمسح النسخة المحفوظة على الجهاز وتُجلب من جديد */
+  if(had!==mode&&(mode==='r'||had==='r')){P=[];await dbSet(P);['cloudU','cloudFull','odFull','odVer'].forEach(k=>LS.set(k,''));render()}
+  if(gen!==LGEN)return;
+  LS.set('ptData',mode);WP={};
+  if(mode==='w'){
+    try{await new Promise((res,rej)=>{unsubWp=wpRef().onSnapshot(async d=>{
+      WP=(d.exists&&d.data().m)||{};let ch=false;
+      P.forEach(p=>{if(p.cl&&p.wp){const v=WP[docId(p.id)];if(v!=null&&p.price!==v){p.price=v;ch=true}}});
+      if(ch){await dbSet(P);render()}
+      res();
+    },rej)})}catch(e){setSync('تعذّر قراءة أسعار الجملة (تأكد من نشر قواعد Firestore الجديدة): '+e.message,false);return}
+    if(gen!==LGEN)return;
+  }
+  listenHid();
   const curU=+LS.get('cloudU')||0,lastFull=+LS.get('cloudFull')||0;
   const full=!curU||!P.length||Date.now()-lastFull>FULL_EVERY;
   CK.clear();P.forEach(p=>{if(p.cl)CK.add(p.id)});
@@ -1835,9 +1908,10 @@ function listen(){
       }else{
         if(hidV(d.brand))return;
         CK.add(d.id);d.cl=1;
+        if(d.wp&&mode==='w'){const v=WP[docId(d.id)];if(v!=null)d.price=v}
         const i=P.findIndex(p=>p.id===d.id);
         if(ROLE!=='editor')d.qty=null;
-        if(i>=0){const q=P[i].qty,av=P[i].av;P[i]=d;if(q!=null)d.qty=q;if(av!=null)d.av=av}else P.push(d);
+        if(i>=0){const q=P[i].qty,av=P[i].av;if(!(d.retail>0)&&!d.rm&&P[i].retail>0)d.retail=P[i].retail;P[i]=d;if(q!=null)d.qty=q;if(av!=null)d.av=av}else P.push(d);
         ch=true;
       }
     });
@@ -2096,6 +2170,7 @@ async function odooRun(o,onP){
       if(!p)continue;let ch=false;
       if(setQ&&p.qty!==it.qty){p.qty=it.qty;ch=true}
       if(it.av!=null&&p.av!==it.av){p.av=it.av;ch=true}
+      if(o.price&&setRetail(p,it))ch=true;
       if(o.price&&!p.m&&it.price>0){const np=Math.round(it.price*100)/100;if(p.price!==np){p.price=np;ch=true}}
       if(ch)n++;
     }
@@ -2115,6 +2190,7 @@ async function odooRun(o,onP){
       if(p.src==null&&p.odooId!=null&&!p.img&&!p.m)p.src='odoo';
       const isO=odOnly(p),wasOd=p.odooId!=null;let ch=p.odooId!==it.id||(setQ&&p.qty!==it.qty);
       if(setQ)p.qty=it.qty;if(it.av!=null&&p.av!==it.av){p.av=it.av;ch=true}p.odooId=it.id;
+      if(o.price&&setRetail(p,it))ch=true;
       if(o.price&&it.price>0&&!p.m){const np=Math.round(it.price*100)/100;if(p.price!==np){p.price=np;ch=true}}
       if(!p.desc&&it.desc){p.desc=it.desc.slice(0,800);ch=true}
       if(!p.img&&it.img){p.img=it.img;ch=true}
@@ -2131,7 +2207,7 @@ async function odooRun(o,onP){
     }else if(o.add&&(!o.stock||it.qty==null||it.qty>0)){
       p=cleanProduct({brand:br,name:it.name,color:'',barcode:it.barcode||('O'+it.id),cat:o.br==='cat'?'':it.cat,price:it.price,img:it.img||'',desc:(it.desc||'').slice(0,800),qty:setQ?it.qty:null,av:it.av,odooId:it.id,src:'odoo'});
       if(ids.has(p.id)){none++;continue}
-      ids.add(p.id);P.push(p);add++;
+      setRetail(p,it);ids.add(p.id);P.push(p);add++;
     }else none++;
   }
   const dd=odDedupe();
@@ -2162,7 +2238,7 @@ async function odImages(base,tok,onP,size){
   await dbSet(P);render();
   return {got,total:L.length,errs,firstErr,noImg:L.filter(p=>p.noImg).length};
 }
-const ODVER='4';
+const ODVER='4-r2';
 const HR=new Map(),HR2=new Map();let HIERR='';
 /* صور عالية الدقة عند الطلب (512 للعرض الكبير وPDF، و256 لبطاقات الكتالوج): لا تُحفظ على الجهاز */
 async function odHi(ids,size){
@@ -2222,7 +2298,7 @@ async function odooAuto(force){
       const o=Object.assign({},op,{light:!full});
       odBar(full?'⏳ جلب المنتجات من Odoo...':'⏳ تحديث الكميات والأسعار...');
       const r=await odooRun(o,n=>odBar((full?'⏳ جلب المنتجات من Odoo ':'⏳ تحديث الكميات ')+n));
-      LS.set('odLight',String(Date.now()));if(full){LS.set('odFull',String(Date.now()));LS.set('odVer',ODVER);msg='✅ تم تحديث '+r.total+' منتج من Odoo'}if(r.qtyBlocked)msg='⚠️ تعذّر التحقق من صلاحيتك مؤقتاً، فلم تُحدَّث الكميات. أعد المحاولة بعد قليل';
+      LS.set('odLight',String(Date.now()));if(full){LS.set('odFull',String(Date.now()));LS.set('odVer',ODVER);msg='✅ تم تحديث '+r.total+' منتج من Odoo'}if(full&&RT())msg='✅ Odoo: '+r.total+' منتج · القائمة: '+(r.meta.pl||'—')+' · لها سعر مفرق: '+P.filter(x=>x.retail>0).length;if(r.qtyBlocked)msg='⚠️ تعذّر التحقق من صلاحيتك مؤقتاً، فلم تُحدَّث الكميات. أعد المحاولة بعد قليل';
     }
     if(op.img&&(full||needImg)){
       const tk=await odTok(),base=odBase();
@@ -2230,7 +2306,7 @@ async function odooAuto(force){
       LS.set('odImgT',String(Date.now()));
       msg=(msg?msg+' · ':'✅ ')+'تم جلب '+r.got+' صورة'+(r.errs?' ⚠️ فشلت '+r.errs+' دفعة: '+r.firstErr:'');
     }
-    if(msg){odBar(msg);setTimeout(()=>odBar(''),5000)}else odBar('');
+    if(msg){odBar(msg);setTimeout(()=>odBar(''),RT()?30000:5000)}else odBar('');
   }catch(e){odBar('⚠️ Odoo: '+e.message);setTimeout(()=>odBar(''),9000)}
   ODBUSY=false;
 }
@@ -2261,6 +2337,9 @@ async function plOdooLoad(){
     const r=await fetch(base+'/pricelists',{headers:{Authorization:'Bearer '+tok}}),d=await r.json();
     if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));
     const doc=await CL.db.collection('settings').doc('viewer').get(),cur=String((doc.exists&&doc.data().pricelistId)||'');
+    const rcur=String((doc.exists&&doc.data().retailPricelistId)||'');
+    $('oRPl').innerHTML='<option value="">سعر البيع (Sales Price)</option>'+d.pricelists.map(x=>{const usd=/USD/i.test(x.currency);
+      return `<option value="${x.id}"${String(x.id)===rcur?' selected':''}${usd?'':' disabled'}>${esc(x.name)} (${esc(x.currency)})${usd?'':' - غير مدعومة'}</option>`}).join('');
     sel.innerHTML='<option value="">الافتراضية (Wholesale)</option>'+d.pricelists.map(x=>{const usd=/USD/i.test(x.currency);
       return `<option value="${x.id}"${String(x.id)===cur?' selected':''}${usd?'':' disabled'}>${esc(x.name)} (${esc(x.currency)})${usd?'':' - غير مدعومة'}</option>`}).join('');
     btn.disabled=false;
@@ -2271,7 +2350,7 @@ $('oPlSave').onclick=async()=>{
   if(!navigator.onLine){st.textContent='⚠️ يلزم اتصال بالإنترنت';return}
   try{
     LS.set('odStampSeen',String(stamp));
-    await CL.db.collection('settings').doc('viewer').set({pricelistId:+$('oPl').value||0,odooStamp:stamp,u:stamp},{merge:true});
+    await CL.db.collection('settings').doc('viewer').set({pricelistId:+$('oPl').value||0,retailPricelistId:+$('oRPl').value||0,odooStamp:stamp,u:stamp},{merge:true});
     st.textContent='✅ تم الحفظ، جارٍ تحديث الأسعار...';
     $('dOdoo').close();odooAuto(true);
   }catch(e){st.textContent='⚠️ فشل الحفظ: '+(e.message||e)}
@@ -2475,7 +2554,7 @@ async function cartPayload(){
   for(const {p,q} of cartItems()){
     const th=await thumbOf(p.img).catch(()=>null);
     const o={id:String(p.id),barcode:bcShow(p)?String(p.barcode):'',name:String(p.name||''),brand:String(p.brand||''),cat:String(p.cat||''),color:String(p.color||''),q};
-    const u=unitFor(p,q);if(u!=null){o.pr=u;if(p.price>u)o.po=p.price}
+    const u=unitFor(p,q);if(u!=null){o.pr=u;if(PR(p)>u)o.po=PR(p)}
     if(th)o.th=th;out.push(o);
   }
   return out;
@@ -2693,7 +2772,7 @@ $('cartPdf').onclick=async()=>{
   $('cartPdf').disabled=true;$('cartSt').textContent='⏳ جارٍ إنشاء الملف...';
   try{
     await plLoad(JSPDF_URL);
-    const items=it.map(({p,q})=>{const u=unitFor(p,q);return {img:p.img,name:p.name,brand:p.brand,barcode:bcShow(p)?String(p.barcode):'',q,pr:u,po:(u!=null&&p.price>u)?p.price:null}});
+    const items=it.map(({p,q})=>{const u=unitFor(p,q);return {img:p.img,name:p.name,brand:p.brand,barcode:bcShow(p)?String(p.barcode):'',q,pr:u,po:(u!=null&&PR(p)>u)?PR(p):null}});
     const u=(typeof fbAuth!=='undefined'&&fbAuth&&fbAuth.currentUser)?fbAuth.currentUser:null;
     const from=[MYSHOP,u&&u.email].filter(Boolean).join(' · ')||'—';
     const blob=await orderPdf(mkMeta(from,$('cartNote').value.trim(),items),items);
@@ -2741,7 +2820,7 @@ function ordUnit(it){
   const p=P.find(x=>String(x.id)===String(it.id));
   if(!p)return {pr:null,po:null};
   const u=unitFor(p,it.q);
-  return {pr:u,po:(u!=null&&p.price>u)?p.price:null};
+  return {pr:u,po:(u!=null&&PR(p)>u)?PR(p):null};
 }
 function ordTotal(o){
   if(o.total>0)return o.total;
@@ -2915,14 +2994,23 @@ function goLink(lk){
 function heroGo(i){
   const track=document.querySelector('#hero .htrack');if(!track)return;
   const n=track.children.length;HCUR=((i%n)+n)%n;
-  const dx=track.children[HCUR].getBoundingClientRect().left-track.getBoundingClientRect().left;
+  const cr=track.children[HCUR].getBoundingClientRect(),tr=track.getBoundingClientRect(),dx=cr.left+cr.width/2-(tr.left+tr.width/2);
   track.scrollBy({left:dx,behavior:'smooth'});
+}
+function hero3d(){
+  const track=document.querySelector('#hero .htrack');if(!track||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const tr=track.getBoundingClientRect(),c=tr.left+tr.width/2;
+  [...track.children].forEach(ch=>{
+    const r=ch.getBoundingClientRect(),o=Math.max(-1,Math.min(1,(r.left+r.width/2-c)/(ch.offsetWidth||1))),a=Math.abs(o);
+    ch.style.transform=`perspective(1000px) translateX(${-o*21}%) rotateY(${-o*38}deg) scale(${1-a*.2})`;
+    ch.style.opacity=1-a*.45;ch.style.zIndex=a<.5?2:1;
+  });
 }
 function heroDots(){
   const track=document.querySelector('#hero .htrack');if(!track)return;
   const tr=track.getBoundingClientRect(),c=tr.left+tr.width/2;let best=0,bd=1e9;
   [...track.children].forEach((ch,k)=>{const r=ch.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=k}});
-  HCUR=best;document.querySelectorAll('#hero .hdots i').forEach((d,k)=>d.classList.toggle('on',k===best));
+  HCUR=best;[...track.children].forEach((ch,k)=>ch.classList.toggle('cur',k===best));hero3d();document.querySelectorAll('#hero .hdots i').forEach((d,k)=>d.classList.toggle('on',k===best));
 }
 function heroRender(){
   const el=$('hero'),list=SLIDES.filter(x=>!x.off);
@@ -2931,7 +3019,8 @@ function heroRender(){
   el.innerHTML=`<div class="htrack">${list.map((x,i)=>`<div class="hs"${x.lk?` data-go="${i}"`:''}><div class="him" style="--bg:url('${x.img}')"><img src="${x.img}" alt="" loading="${i?'lazy':'eager'}"><span class="hty" style="background:linear-gradient(135deg,${(HR_T[x.t]||HR_T.prod)[1]})">${(HR_T[x.t]||HR_T.prod)[0]}</span></div><div class="hst">${x.title?`<b>${esc(x.title)}</b>`:''}${x.sub?`<small>${esc(x.sub)}</small>`:''}${x.lk?'<em>استكشف ←</em>':''}</div></div>`).join('')}</div>${list.length>1?`<div class="hdots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`;
   el.style.display='block';HCUR=0;
   const track=el.querySelector('.htrack');requestAnimationFrame(heroDots);
-  track.addEventListener('scroll',()=>{clearTimeout(heroDots._t);heroDots._t=setTimeout(heroDots,60)},{passive:true});
+  track.querySelectorAll('img').forEach(im=>im.addEventListener('load',heroDots));
+  track.addEventListener('scroll',()=>{requestAnimationFrame(hero3d);clearTimeout(heroDots._t);heroDots._t=setTimeout(heroDots,60)},{passive:true});
   track.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)goLink(list[+g.dataset.go].lk)});
   let pause=0;['pointerdown','touchstart','mouseenter'].forEach(ev=>track.addEventListener(ev,()=>{pause=Date.now()+9000},{passive:true}));
   if(list.length>1)HT=setInterval(()=>{
@@ -3279,7 +3368,7 @@ async function plBuild(brand,items,opt,onP){
           ctx.fillStyle='#d92d20';ctx.fillText(money(d.price),xc,mid-14);
           ctx.font='22px '+FONT;ctx.fillStyle='#9ca3af';const ot=money(d.old);ctx.fillText(ot,xc,mid+22);
           const ow=ctx.measureText(ot).width;ctx.fillRect(xc-ow/2,mid+21,ow,2);
-        }else ctx.fillText(p.price==null?'—':money(p.price),xc,mid);
+        }else ctx.fillText(PR(p)==null?'—':money(PR(p)),xc,mid);
       }
     });
     ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle='#9ca3af';ctx.font='22px '+FONT;
@@ -3333,7 +3422,7 @@ $('plGo').onclick=async()=>{
       if($('plSplit').checked&&sel.length>1)sel.forEach(k=>jobs.push({title:br,file:br+'-'+catName(k),opt:base,items:P.filter(p=>p.brand===br&&p.cat===k).sort(byName)}));
       else jobs.push({title:br,file:br+'-'+(cn.length<=3?cn.join('-'):cn.length+'-تصنيفات'),opt:base,items:P.filter(p=>p.brand===br&&sel.includes(p.cat)).sort(byCat)});
     }
-    jobs.forEach(j=>{if(base.priced)j.items=j.items.filter(p=>p.price!=null)});
+    jobs.forEach(j=>{if(base.priced)j.items=j.items.filter(p=>PR(p)!=null)});
     const todo=jobs.filter(j=>j.items.length);
     if(!todo.length)throw new Error('لا توجد منتجات بالخيارات المحددة');
     if(todo.length>1)await plLoad(JSZIP_URL);
@@ -3442,16 +3531,16 @@ function aiCandidates(plan){
   const B=new Set((plan.brands||[]).map(x=>String(x).toUpperCase())),C=new Set((plan.cats||[]).map(x=>String(x).toUpperCase()));
   const mx=plan.maxPrice,mn=plan.minPrice,sc=[];
   for(const p of P){
-    if(p.price==null)continue;
-    if(mx!=null&&p.price>mx)continue;
-    if(mn!=null&&p.price<mn)continue;
+    if(PR(p)==null)continue;
+    if(mx!=null&&PR(p)>mx)continue;
+    if(mn!=null&&PR(p)<mn)continue;
     const hay=(p.name+' '+p.brand+' '+p.cat+' '+catName(p.cat)+' '+(p.color||'')).toLowerCase();
     let s=0;kw.forEach(k=>{if(hay.includes(k))s+=2});
     if(B.has(String(p.brand).toUpperCase()))s+=3;
     if(C.has(String(p.cat).toUpperCase()))s+=3;
     if(s>0)sc.push([s,p]);
   }
-  sc.sort((a,b)=>b[0]-a[0]||a[1].price-b[1].price);
+  sc.sort((a,b)=>b[0]-a[0]||PR(a[1])-PR(b[1]));
   const seen=new Map(),out=[],rx=/\s*\(([^)]*)\)\s*$/;
   for(const [s,p] of sc){
     const nm=String(p.name),m=nm.match(rx),base=nm.replace(rx,'').trim(),key=p.brand+'|'+base.toLowerCase();
@@ -3475,7 +3564,7 @@ async function aiAsk(q){
       aiCand=aiCandidates(plan);
       if(!aiCand.length)text='لم أجد منتجات مطابقة لطلبك. جرّب وصفاً آخر أو اذكر اسم الشركة أو نوع المنتج.';
       else{
-        const ans=await aiCall({mode:'answer',q,history:hist,products:aiCand.map((g,i)=>({n:i+1,name:g.base,brand:g.p.brand,cat:catName(g.p.cat),price:g.p.price,colors:g.colors.join('/')}))});
+        const ans=await aiCall({mode:'answer',q,history:hist,products:aiCand.map((g,i)=>({n:i+1,name:g.base,brand:g.p.brand,cat:catName(g.p.cat),price:PR(g.p),colors:g.colors.join('/')}))});
         text=ans.answer;ids=ans.ids||[];
       }
     }
@@ -3488,7 +3577,7 @@ async function aiAsk(q){
         const c=document.createElement('div');c.dataset.i=n-1;
         c.style.cssText='display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;background:var(--card)';
         c.innerHTML=(p.img?'<img src="'+esc(p.img)+'" style="width:56px;height:56px;object-fit:contain;border-radius:8px;background:#fff">':'<div style="width:56px;height:56px;border-radius:8px;background:rgba(127,127,127,.15)"></div>')
-          +'<div style="min-width:0;flex:1"><div style="font-weight:600;overflow-wrap:anywhere">'+esc(g.base)+'</div><div class="mt">'+esc(p.brand)+(g.colors.length?' · '+esc(g.colors.join(' / ')):'')+'</div></div><div style="font-weight:700;color:var(--ok)">'+esc(money(p.price))+'</div>';
+          +'<div style="min-width:0;flex:1"><div style="font-weight:600;overflow-wrap:anywhere">'+esc(g.base)+'</div><div class="mt">'+esc(p.brand)+(g.colors.length?' · '+esc(g.colors.join(' / ')):'')+'</div></div><div style="font-weight:700;color:var(--ok)">'+esc(mp(PR(p)))+'</div>';
         box.appendChild(c);
       });
       $('aiMsgs').appendChild(box);$('aiMsgs').scrollTop=1e9;
@@ -3502,7 +3591,7 @@ async function aiAsk(q){
       const box=document.createElement('div');box.style.cssText='align-self:stretch;display:grid;gap:8px';
       aiCand.slice(0,5).forEach((g,i)=>{const p=g.p,c=document.createElement('div');c.dataset.i=i;
         c.style.cssText='display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--bd);border-radius:12px;cursor:pointer;background:var(--card)';
-        c.innerHTML='<div style="min-width:0;flex:1"><div style="font-weight:600;overflow-wrap:anywhere">'+esc(g.base)+'</div><div class="mt">'+esc(p.brand)+'</div></div><div style="font-weight:700;color:var(--ok)">'+esc(money(p.price))+'</div>';
+        c.innerHTML='<div style="min-width:0;flex:1"><div style="font-weight:600;overflow-wrap:anywhere">'+esc(g.base)+'</div><div class="mt">'+esc(p.brand)+'</div></div><div style="font-weight:700;color:var(--ok)">'+esc(mp(PR(p)))+'</div>';
         box.appendChild(c)});
       $('aiMsgs').appendChild(box);$('aiMsgs').scrollTop=1e9;
     }else wait.textContent='❌ '+(e.message||e);
@@ -3606,6 +3695,7 @@ function uRender(){
       ${u.req&&r!=='editor'&&!self?`<button class="p" data-ok="${u.id}">موافقة</button><button data-rej="${u.id}" title="رفض الطلب مع إبقاء الحساب">رفض</button>`:''}
       ${self?'':`<button data-nt="${u.id}" title="إرسال تنبيه">🔔</button>`}
       <select data-u="${u.id}" ${self?'disabled':''}><option value="viewer" ${r==='viewer'?'selected':''}>مشاهد</option><option value="editor" ${r==='editor'?'selected':''}>معدّل</option></select>
+      ${r==='viewer'?`<select data-pt="${u.id}" aria-label="نوع السعر"><option value="retail">يرى سعر المفرق</option><option value="wholesale" ${u.pt==='wholesale'?'selected':''}>يرى سعر الجملة</option></select>`:''}
       ${self?'':`<button class="d" data-del="${u.id}" title="حذف الحساب نهائياً">✕</button>`}</div>`}).join('')||'لا يوجد مستخدمون';
 }
 function ntOpen(list){
@@ -3662,7 +3752,24 @@ $('uList').onclick=e=>{
   if(b&&confirm('حذف حساب هذا المستخدم نهائياً من القائمة؟ (حسابه في Authentication يبقى، أوقفه من Firebase Console إن أردت منعه نهائياً)'))
     CL.db.collection('users').doc(b.dataset.del).delete().catch(err=>alert('فشل: '+err.message));
 };
+$('bSplit').onclick=async()=>{
+  const st=$('splitSt');
+  if(!online()||ROLE!=='editor'){st.textContent='يلزم تسجيل الدخول بصلاحية معدّل';return}
+  st.textContent='⏳ جارٍ الفصل...';
+  try{
+    const snap=await CL.col.get({source:'server'});
+    const local=new Map(P.map(p=>[p.id,p]));
+    const list=snap.docs.map(x=>x.data()).filter(d=>!d.del&&!d.wp&&d.price!=null)
+      .map(d=>{const l=local.get(d.id);if(!(d.retail>0)&&l&&l.retail>0)d.retail=l.retail;return d});
+    for(let i=0;i<list.length;i+=100){
+      const b=CL.db.batch(),part=list.slice(i,i+100);part.forEach(d=>d.u=Date.now());addSplit(b,part);await b.commit();
+    }
+    const no=list.filter(d=>!(d.retail>0)).length;
+    st.textContent='✅ تم فصل '+list.length+' منتج'+(no?' · منها '+no+' بلا سعر مفرق':'');
+  }catch(e){st.textContent='❌ '+(e.message||e)}
+};
 $('uList').onchange=e=>{
+  const pt=e.target.closest('select[data-pt]');if(pt){CL.db.collection('users').doc(pt.dataset.pt).update({pt:pt.value}).catch(err=>alert('فشل التغيير: '+err.message));return}
   const sel=e.target.closest('select[data-u]');if(!sel)return;
   CL.db.collection('users').doc(sel.dataset.u).update({role:sel.value,req:false}).catch(err=>alert('فشل التغيير: '+err.message));
 };
@@ -3685,5 +3792,23 @@ $('uClose').onclick=()=>$('dUsers').close();
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+<script>
+/* إخفاء القائمة العلوية عند النزول وإظهارها عند الصعود */
+(function(){
+  var bar=document.getElementById('sbar');if(!bar)return;
+  var mark=document.createElement('div');bar.parentNode.insertBefore(mark,bar);
+  var last=window.scrollY,wait=false;
+  function update(){
+    wait=false;
+    var y=Math.max(0,window.scrollY),d=y-last;
+    var passed=mark.getBoundingClientRect().top<-bar.offsetHeight;
+    var a=document.activeElement,typing=a&&bar.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName);
+    if(!passed||typing){bar.classList.remove('hide');last=y;return}
+    if(Math.abs(d)<8)return;
+    bar.classList.toggle('hide',d>0);last=y;
+  }
+  window.addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(update)}},{passive:true});
+})();
+</script>
 </body>
 </html>
