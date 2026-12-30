@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """يجهّز مشروع أندرويد المُنشأ تلقائياً: التوقيع، إذن الكاميرا، الأيقونة."""
-import re, shutil
+import os, re, shutil
 from PIL import Image
 A = 'android/app/'
 shutil.copy('catalog.p12', A + 'catalog.p12')
@@ -8,16 +8,19 @@ g = open(A + 'build.gradle').read()
 if 'signingConfigs' not in g:
     g = g.replace('    buildTypes {', """    signingConfigs {
         release {
-            storeFile file('catalog.p12')
-            storePassword 'catalog123'
-            keyAlias 'catalog'
-            keyPassword 'catalog123'
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'catalog.p12')
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'catalog123'
+            keyAlias System.getenv('KEY_ALIAS') ?: 'catalog'
+            keyPassword System.getenv('KEY_PASSWORD') ?: 'catalog123'
             storeType 'pkcs12'
         }
     }
     buildTypes {""", 1)
     g = re.sub(r'(buildTypes \{\s*release \{)', r'\1\n            signingConfig signingConfigs.release', g, 1)
-    open(A + 'build.gradle', 'w').write(g)
+vc = os.environ.get('RUN_NUMBER', '1')
+g = re.sub(r'versionCode \d+', 'versionCode ' + vc, g, 1)
+g = re.sub(r'versionName "[^"]*"', 'versionName "1.0.' + vc + '"', g, 1)
+open(A + 'build.gradle', 'w').write(g)
 m = A + 'src/main/AndroidManifest.xml'
 t = open(m).read()
 if 'CAMERA' not in t:
