@@ -1,0 +1,7 @@
+{
+  "appId": "com.catalog.products",
+  "appName": "كتالوج المنتجات",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}

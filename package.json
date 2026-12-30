@@ -1,0 +1,2 @@
+{"name":"catalog-app","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"^7.0.0","@capacitor/cli":"^7.0.0","@capacitor/core":"^7.0.0","@capacitor/filesystem":"^7.0.0","@capacitor/share":"^7.0.0"},
+"devDependencies":{"firebase":"10.12.2","xlsx":"0.18.5","pdfjs-dist":"3.11.174","jspdf":"2.5.1","jszip":"3.10.1","@zxing/library":"0.20.0","@fontsource/cairo":"^5.0.0"}}
